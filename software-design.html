@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Solar's CS-499 Computer Science Capstone ePortfolio featuring the Solar Event Tracker.">
+  <title>Software Design & Engineering | Solar CS-499 ePortfolio</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a><header class="site-header"><div class="header-inner"><a class="brand" href="index.html"><span class="brand-mark">S</span><span>Solar <small>CS-499 ePortfolio</small></span></a>
+<nav aria-label="Main navigation">
+  <a href="index.html" >Self-Assessment</a>
+  <a href="software-design.html" aria-current="page">Software Design</a>
+  <a href="algorithms.html" >Algorithms</a>
+  <a href="databases.html" >Databases</a>
+</nav></div></header>
+
+<section class="hero">
+  <div class="container">
+    <div class="eyebrow">Enhancement 1</div>
+    <h1>Software Design &amp; Engineering</h1>
+    <p>Refactoring the Solar Event Tracker to make responsibilities clearer, improve maintainability, and handle account-owned event data more carefully.</p>
+    <div class="hero-actions"><a class="button" href="index.html">Back to self-assessment</a><a class="button secondary" href="https://github.com/Solar-1929/CS-499-13667-M01-Computer-Science-Capstone/blob/main/CS499_Milestone_Two_Narrative.docx">Download narrative</a></div>
+  </div>
+</section>
+<main id="main"><div class="container">
+  <p class="lead">The Solar Event Tracker is a Java Android application originally developed for CS-360. It lets users create a local account and add, view, edit, and delete personal events containing a title, date, time, and description. It stores account and event information in SQLite and includes an optional, manually triggered SMS reminder feature.</p>
+  <h2>Design improvements</h2>
+  <div class="panel">
+    <h3>Clearer separation of responsibilities</h3>
+    <ul>
+      <li><strong>EventRecord:</strong> an immutable model for representing event data.</li>
+      <li><strong>EventRepository:</strong> converts database query results into model objects and manages cursor cleanup, reducing the interface's dependence on SQLite details.</li>
+      <li><strong>SessionManager:</strong> keeps track of the signed-in local account so event screens do not rely on an owner identifier passed through an Intent.</li>
+      <li><strong>EventAlgorithms:</strong> provides reusable event search and sorting outside Android UI classes.</li>
+    </ul>
+  </div>
+  <h3>Account-scoped event operations</h3>
+  <p>Event viewing, editing, and deletion are scoped to the current account. Getting the account identifier from the local session reduces reliance on navigation values that could be supplied by another Activity. This is an improvement to local access handling, not a substitute for server-side authentication or protection against a compromised device.</p>
+  <h3>Database and maintainability changes</h3>
+  <p>The software-design milestone advanced the SQLite schema from version 1 to version 2 and added indexes for event lookups by account and date/time, and by account and title. The milestone narrative also documents an important limitation: the cascading foreign-key rule applied to fresh installations at that stage, because the existing version 1 table was not rebuilt during that upgrade. The later database enhancement addresses the existing-table relationship in schema version 3.</p>
+  <h2>Engineering decisions and trade-offs</h2>
+  <p>The changes were designed to make the application easier to understand, test, and maintain without adding unnecessary architectural complexity. Separating the model and repository from the Activities makes the code less tightly coupled. Moving search and sorting into plain Java makes that logic easier to test independently. Local session storage improves how the application obtains the active account, but its limitations are documented rather than presented as production-grade authentication.</p>
+  <h2>Testing and limitations</h2>
+  <div class="callout"><p><strong>Verification status:</strong> the milestone narrative documents focused Java smoke testing, but full Android Gradle build and emulator verification, existing-installation migration testing, and SMS behavior still require device-level verification. These checks should not be described as complete until they have been run.</p></div>
+  <h2>Related files</h2>
+  <div class="link-list">
+    <a href="https://github.com/Solar-1929/CS-499-13667-M01-Computer-Science-Capstone/blob/main/CS499_Milestone_Two_Narrative.docx">Software design narrative (Word)</a>
+    <a href="https://github.com/Solar-1929/CS-499-13667-M01-Computer-Science-Capstone/blob/main/CS499_Milestone_Four_Artifact.zip">Original and enhanced Android project (ZIP)</a>
+    <a href="https://github.com/Solar-1929/CS-499-13667-M01-Computer-Science-Capstone">GitHub repository</a>
+  </div>
+</div></main>
+
+<footer class="site-footer"><div class="container">
+      <p><strong>Solar — CS-499 Computer Science Capstone</strong></p>
+      <p>Solar Event Tracker | Software design, algorithms, databases, and secure software practices</p>
+      <p><a href="https://github.com/Solar-1929/CS-499-13667-M01-Computer-Science-Capstone">View the GitHub repository</a></p>
+    </div></footer>
+</body>
+</html>
